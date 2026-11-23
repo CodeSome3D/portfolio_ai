@@ -136,44 +136,24 @@ window.PORTFOLIO_WORKS = [
         ]
       },
       {
-        "file": "images/Aneta_Before_character_sheet.jpg",
-        "name": "Custom character Aneta",
-        "model": [
-          "NanoBanana",
-          "Claude"
-        ]
+        "file": "images/character-marek-i-aneta/Aneta_Before_character_sheet.jpg",
+        "name": "Custom character Aneta"
       },
       {
-        "file": "images/Marek_character_sheet.jpg",
-        "name": "Custom character Marek",
-        "model": [
-          "NanoBanana",
-          "Claude"
-        ]
+        "file": "images/character-marek-i-aneta/Marek_character_sheet.jpg",
+        "name": "Custom character Marek"
       },
       {
-        "file": "images/Coworkers_lineup_A.jpg",
-        "name": "Custom characters - Covorkers 01",
-        "model": [
-          "NanoBanana",
-          "Claude"
-        ]
+        "file": "images/character-marek-i-aneta/Coworkers_lineup_A.jpg",
+        "name": "Custom characters - Covorkers 01"
       },
       {
-        "file": "images/Coworkers_lineup_B.jpg",
-        "name": "Custom characters - Covorkers 02",
-        "model": [
-          "NanoBanana",
-          "Claude"
-        ]
+        "file": "images/character-marek-i-aneta/Coworkers_lineup_B.jpg",
+        "name": "Custom characters - Covorkers 02"
       },
       {
-        "file": "images/Open-office_interrior_02.jpg",
-        "name": "Environment for \"Marek i Aneta\" short video",
-        "model": [
-          "NanoBanana",
-          "Claude"
-        ]
+        "file": "images/character-marek-i-aneta/Open-office_interrior_02.jpg",
+        "name": "Environment for \"Marek i Aneta\" short video"
       }
     ]
   },

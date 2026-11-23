@@ -17,16 +17,22 @@
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/art_mario-doom-slayer_01.png</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/art_fox-biker-squad_01.png</image:loc></image:image>
     <video:video><video:thumbnail_loc>https://i.ytimg.com/vi/62zHr7l0_ng/hqdefault.jpg</video:thumbnail_loc><video:title>Do you want a pint, mate?</video:title><video:description>Characters tailored for the specific needs</video:description><video:player_loc>https://www.youtube.com/embed/62zHr7l0_ng</video:player_loc></video:video>
-    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/analog-wristwatch.jpg</image:loc></image:image>
-    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/glass-perfume-bottle.jpg</image:loc></image:image>
-    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/running-sneaker.jpg</image:loc></image:image>
-    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/skincare-serum-dropper-bottle.jpg</image:loc></image:image>
-    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/wireless-earbuds-charging-case.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://i.ytimg.com/vi/fSIWIlCqfqU/hqdefault.jpg</video:thumbnail_loc><video:title>Marek i Aneta</video:title><video:description>Characters tailored for the specific needs</video:description><video:player_loc>https://www.youtube.com/embed/fSIWIlCqfqU</video:player_loc></video:video>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/character-marek-i-aneta/Aneta_Before_character_sheet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/character-marek-i-aneta/Marek_character_sheet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/character-marek-i-aneta/Coworkers_lineup_A.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/character-marek-i-aneta/Coworkers_lineup_B.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/character-marek-i-aneta/Open-office_interrior_02.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Web_Hero_Banners/espresso-machine.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Web_Hero_Banners/laptop-backpack.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Web_Hero_Banners/olive-oil-bottle.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Web_Hero_Banners/over-ear-headphones.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Web_Hero_Banners/scented-candle-in-amber-jar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/analog-wristwatch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/glass-perfume-bottle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/running-sneaker.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/skincare-serum-dropper-bottle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/wireless-earbuds-charging-case.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Apparel/african-man-black-t-shirt-urban-studio.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Apparel/african-woman-crewneck-sweatshirt-autumn-park.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Apparel/caucasian-man-hoodie-lakeside-outdoors.jpg</image:loc></image:image>
@@ -68,5 +74,33 @@
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/environment_space-beer-fest_01.png</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/environment_coastal-lighthouse_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/art_lily-of-the-valley_01.png</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/analog-wristwatch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/glass-perfume-bottle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/running-sneaker.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/skincare-serum-dropper-bottle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/E-Commerce/wireless-earbuds-charging-case.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Apparel/african-man-black-t-shirt-urban-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Apparel/african-woman-crewneck-sweatshirt-autumn-park.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Apparel/caucasian-man-hoodie-lakeside-outdoors.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Apparel/caucasian-woman-white-t-shirt-city-street.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Apparel/latina-woman-oversized-hoodie-cozy-apartment.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/fashion_tee-mockup-black_01.png</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/fashion_tee-mockup-olive_01.png</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/fashion_tee-mockup-white_01.png</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Social_Media/energy-drink-can-splash.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Social_Media/gaming-mouse-neon-and-particles.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Social_Media/ice-cream-pint-melting-and-toppings.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Social_Media/lipstick-levitation.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Social_Media/sunglasses-floating-with-color-shapes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Packaging_Mockup/childrens-wooden-toy-box.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Packaging_Mockup/craft-beer-can.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Packaging_Mockup/loose-leaf-tea-tin-and-box.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Packaging_Mockup/plant-based-snack-pouch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Packaging_Mockup/smart-speaker-product-concept.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Catalogs_B2B/cordless-drill.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Catalogs_B2B/ergonomic-office-chair.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Catalogs_B2B/industrial-safety-helmet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Catalogs_B2B/kitchen-faucet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://codesome3d.github.io/portfolio_ai/images/packshots/Catalogs_B2B/wi-fi-router.jpg</image:loc></image:image>
   </url>
 </urlset>
