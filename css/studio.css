@@ -477,3 +477,9 @@ body {
 @media (max-width: 640px) {
   .hero-section { min-height: 0; }
 }
+
+/* Editor: Previous / Next row */
+.editor-step-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.25rem; }
+.editor-step-btn { padding: 0.45rem 0.9rem; font-size: 0.82rem; }
+.editor-step-btn:disabled { opacity: 0.4; cursor: default; }
+.editor-step-pos { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }

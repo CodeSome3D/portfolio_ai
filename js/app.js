@@ -1153,6 +1153,10 @@
     getYouTubeId: getYouTubeId,
     isProject: isProject,
     slugify: slugify,
+    // Works in the order the gallery shows them (filters, search and sort applied)
+    getVisibleWorks: function () {
+      return state.filteredWorks.length ? state.filteredWorks : state.works;
+    },
     getWorkKey: getWorkKey,
     fillItemTexts: fillItemTexts,
     getCardImage: getCardImage,
@@ -1318,8 +1322,10 @@
 
   // Each project material becomes a card that carries the project's metadata
   // Optional "crop": "top" | "bottom" on a work or project anchors the cropped grid thumbnail
+  // Card thumbnail anchor ("crop" in works.js): top / bottom / left / right, otherwise centred
+  const CROP_POSITIONS = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' };
   function cropStyle(item) {
-    return ['top', 'bottom'].includes(item.crop) ? `style="object-position: center ${item.crop}"` : '';
+    return CROP_POSITIONS[item.crop] ? `style="object-position: ${CROP_POSITIONS[item.crop]}"` : '';
   }
 
   function getProjectEntries(project) {

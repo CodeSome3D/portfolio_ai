@@ -189,7 +189,8 @@ def static_cards(works):
         vid = youtube_id(cover(w))
         href = f"https://www.youtube.com/watch?v={vid}" if vid else cover(w)["file"]
         play = VIDEO_PLAY_ICON if vid else ""
-        crop = f' style="object-position: center {w["crop"]}"' if w.get("crop") in ("top", "bottom") else ""
+        crop_pos = {"top": "center top", "bottom": "center bottom", "left": "left center", "right": "right center"}.get(w.get("crop"))
+        crop = f' style="object-position: {crop_pos}"' if crop_pos else ""
         project = PROJECT_BADGE.format(count=len(w["items"])) if is_project(w) else ""
         cards.append(
             f'      <article class="art-card{" is-project" if project else ""}">'
