@@ -5,7 +5,7 @@
  * Allowed Categories: "3D Miniatures", "Product & Tech", "Characters & Fashion", "Environments & Sci-Fi", "Creatures & Art"
  * YouTube videos: add "youtube": "https://youtu.be/VIDEO_ID" ("file" is then an optional poster image)
  * Projects: "project": "url-slug" + "items": [{ "file": ... } or { "youtube": ... }, ...] (2+ items, first = cover)
- * Last updated: 2026-11-23
+ * Last updated: 2026-11-25
  */
 
 window.PORTFOLIO_WORKS = [
@@ -37,6 +37,10 @@ window.PORTFOLIO_WORKS = [
       {
         "youtube": "https://youtu.be/R0uyCV0Tqb8",
         "name": "Nara book review"
+      },
+      {
+        "youtube": "https://youtu.be/lzaxruZMErY",
+        "name": "Nara at home"
       }
     ],
     "model": [
@@ -137,23 +141,28 @@ window.PORTFOLIO_WORKS = [
       },
       {
         "file": "images/character-marek-i-aneta/Aneta_Before_character_sheet.jpg",
-        "name": "Custom character Aneta"
+        "name": "Custom character Aneta",
+        "description": "Aneta - character tailored for \"Marek i Aneta\" video"
       },
       {
         "file": "images/character-marek-i-aneta/Marek_character_sheet.jpg",
-        "name": "Custom character Marek"
+        "name": "Custom character Marek",
+        "description": "Marek - character tailored for \"Marek i Aneta\" video"
       },
       {
         "file": "images/character-marek-i-aneta/Coworkers_lineup_A.jpg",
-        "name": "Custom characters - Covorkers 01"
+        "name": "Custom characters - Covorkers 01",
+        "description": "Characters tailored for \"Marek i Aneta\" video"
       },
       {
         "file": "images/character-marek-i-aneta/Coworkers_lineup_B.jpg",
-        "name": "Custom characters - Covorkers 02"
+        "name": "Custom characters - Covorkers 02",
+        "description": "Characters tailored for \"Marek i Aneta\" video"
       },
       {
         "file": "images/character-marek-i-aneta/Open-office_interrior_02.jpg",
-        "name": "Environment for \"Marek i Aneta\" short video"
+        "name": "Environment for \"Marek i Aneta\" short video",
+        "description": "Environment tailored for \"Marek i Aneta\" video"
       }
     ]
   },
