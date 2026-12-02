@@ -103,6 +103,23 @@
   const btnDeleteItem = document.getElementById('btnDeleteItem');
 
   const editFieldItemsWrap = document.getElementById('editFieldItemsWrap');
+  const editFieldCoverWrap = document.getElementById('editFieldCoverWrap');
+  const editFieldCover = document.getElementById('editFieldCover');
+
+  // "Project thumbnail": shown while a whole project is edited; lists its images / videos
+  function updateCoverSelect(item) {
+    if (!editFieldCoverWrap || !editFieldCover) return;
+    const app = window.PORTFOLIO_APP;
+    const show = isProject(item) && editingItemIndex < 0 && app && app.getWorkKey;
+    editFieldCoverWrap.style.display = show ? '' : 'none';
+    if (!show) return;
+    const current = app.getWorkKey(app.getCover(item));
+    editFieldCover.innerHTML = item.items.map((it, i) => {
+      const key = app.getWorkKey(it);
+      const source = it.youtube ? 'YouTube video' : (it.file || '').split('/').pop();
+      return `<option value="${escapeHtml(key)}"${key === current ? ' selected' : ''}>${i + 1}: ${escapeHtml(it.name || item.name || '')} (${escapeHtml(source)})</option>`;
+    }).join('');
+  }
   let currentEditingItem = null;
   let editingItemIndex = -1; // >= 0 while one item of a project is being edited
   const ITEM_FIELDS = ['name', 'description', 'year', 'category', 'model', 'crop'];
@@ -180,7 +197,7 @@
   // Image shown for a work in editor previews: its own image, or the YouTube thumbnail for videos without one
   function getPreviewImage(item) {
     if (!item) return '';
-    const cover = isProject(item) ? item.items[0] : item;
+    const cover = isProject(item) ? (window.PORTFOLIO_APP && window.PORTFOLIO_APP.getCover ? window.PORTFOLIO_APP.getCover(item) : item.items[0]) : item;
     if (cover.file) return cover.file;
     return window.PORTFOLIO_APP ? window.PORTFOLIO_APP.getCardImage(cover) : '';
   }
@@ -323,6 +340,7 @@
       item.items = items;
       delete item.file;
       delete item.youtube;
+      if (item.cover && !items.some(it => window.PORTFOLIO_APP.getWorkKey(it) === item.cover)) delete item.cover;
       const moved = adoptExistingWorks(item);
       if (moved && window.PORTFOLIO_APP) {
         window.PORTFOLIO_APP.showToast(`${moved} artwork${moved > 1 ? 's' : ''} moved into the project "${item.name}".`);
@@ -330,6 +348,7 @@
     } else if (items.length === 1 && isProject(item)) {
       delete item.project;
       delete item.items;
+      delete item.cover;
       if (items[0].file) item.file = items[0].file;
       if (items[0].youtube) item.youtube = items[0].youtube;
     } else {
@@ -428,6 +447,7 @@
     }
 
     editFieldDesc.value = view.description || '';
+    updateCoverSelect(item);
     if (editFieldCrop) editFieldCrop.value = ['top', 'bottom', 'left', 'right'].includes(view.crop) ? view.crop : '';
     if (editFieldYoutube) editFieldYoutube.value = view.youtube ? toYouTubeLink(view.youtube) || view.youtube : '';
     if (editFieldYoutubeWrap) editFieldYoutubeWrap.style.display = isProject(item) ? 'none' : 'block';
@@ -472,6 +492,14 @@
       else delete currentEditingItem.crop;
     }
     currentEditingItem.description = editFieldDesc.value.trim();
+
+    // Project thumbnail (whole project only): first item = default, so no field is stored for it
+    if (!itemMode && isProject(currentEditingItem) && editFieldCover && editFieldCover.value) {
+      const firstKey = window.PORTFOLIO_APP.getWorkKey(currentEditingItem.items[0]);
+      if (editFieldCover.value === firstKey) delete currentEditingItem.cover;
+      else currentEditingItem.cover = editFieldCover.value;
+      previewImg.src = getPreviewImage(currentEditingItem);
+    }
 
     // YouTube link: a valid link makes the work a video; clearing it turns it back into an image
     // (only possible when the work has an image file, otherwise the link is kept)
@@ -1433,7 +1461,7 @@ window.PORTFOLIO_WORKS = ${JSON.stringify(window.PORTFOLIO_WORKS, null, 2)};
       }
     });
 
-    const autoSaveChangeFields = [editFieldCategory, editFieldYear, editFieldYoutube, editFieldCrop];
+    const autoSaveChangeFields = [editFieldCover, editFieldCategory, editFieldYear, editFieldYoutube, editFieldCrop];
     autoSaveChangeFields.forEach(field => {
       if (field) {
         field.addEventListener('change', () => saveCurrentItem(false));

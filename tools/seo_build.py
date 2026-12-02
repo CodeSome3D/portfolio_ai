@@ -72,8 +72,24 @@ def is_project(item):
     return bool(item.get("project")) and isinstance(item.get("items"), list) and len(item["items"]) > 0
 
 
+def cover_key(it):
+    """Same key as app.js getWorkKey for an item: its file path, or "youtube:<id>"."""
+    if it.get("file"):
+        return it["file"]
+    vid = youtube_id(it)
+    return f"youtube:{vid}" if vid else ""
+
+
 def cover(item):
-    return item["items"][0] if is_project(item) else item
+    """A project's card shows its "cover" item; missing or unknown cover = the first item."""
+    if not is_project(item):
+        return item
+    key = item.get("cover")
+    if key:
+        for it in item["items"]:
+            if cover_key(it) == key:
+                return it
+    return item["items"][0]
 
 
 def media(works):
@@ -189,7 +205,7 @@ def static_cards(works):
         vid = youtube_id(cover(w))
         href = f"https://www.youtube.com/watch?v={vid}" if vid else cover(w)["file"]
         play = VIDEO_PLAY_ICON if vid else ""
-        crop_pos = {"top": "center top", "bottom": "center bottom", "left": "left center", "right": "right center"}.get(w.get("crop"))
+        crop_pos = {"top": "center top", "bottom": "center bottom", "left": "left center", "right": "right center"}.get(cover(w).get("crop") or w.get("crop"))
         crop = f' style="object-position: {crop_pos}"' if crop_pos else ""
         project = PROJECT_BADGE.format(count=len(w["items"])) if is_project(w) else ""
         cards.append(
