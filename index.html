@@ -2131,7 +2131,9 @@
           <div id="newFieldItemsWrap" style="display: none;">
             <label for="newFieldItems" class="form-label">Project Materials</label>
             <textarea id="newFieldItems" class="form-control" rows="5" spellcheck="false" placeholder="images/first-image.jpg&#10;images/second-image.jpg | Detail view&#10;https://youtu.be/VIDEO_ID | Turntable"></textarea>
-            <span class="form-hint">One per line: an image file from images/ or a YouTube link. Add &quot; | title&quot; after it for an optional own title. The first line is the cover.</span>
+            <span class="form-hint">One per line: an image file from images/ or a YouTube link. Add &quot; | title&quot; after it for an optional own title. The first line is the project thumbnail unless you pick another one below.</span>
+            <label for="newFieldCover" class="form-label" style="margin-top: 0.75rem;">Project thumbnail (the image shown on the gallery card)</label>
+            <select id="newFieldCover" class="form-control"></select>
           </div>
 
           <div class="form-grid-2">
@@ -2472,6 +2474,6 @@
   <!-- Scripts -->
   <script src="data/works.js?v=20261116a"></script>
   <script src="js/app.js?v=20261202a"></script>
-  <script src="js/editor.js?v=20261202a"></script>
+  <script src="js/editor.js?v=20261203a"></script>
 </body>
 </html>
