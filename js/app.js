@@ -16,6 +16,70 @@
   const STORAGE_KEY = 'portfolio_ai_saved_works';
 
   // Helper to load initial works from localStorage or fallback to default data file
+  const SAVE_KEY = STORAGE_KEY;
+
+  // ---- Browser saved copy vs works.js ----
+  // The saved copy remembers a fingerprint of the works.js it was based on (parsed data, ids ignored,
+  // so line endings and the "Last updated" header never matter). If works.js changed since then and the
+  // saved copy is not simply the same data, the owner gets a bar: use the new works.js (the saved copy is
+  // kept as a backup) or keep the edits.
+  const SYNC_BASE_KEY = SAVE_KEY + '_base';
+  const SYNC_BACKUP_KEY = SAVE_KEY + '_backup';
+  const sync = { newer: false, fingerprint: '' };
+
+  function canonicalWorks(works) {
+    const sortKeys = (value) => {
+      if (Array.isArray(value)) return value.map(sortKeys);
+      if (value && typeof value === 'object') {
+        return Object.keys(value).filter(k => k !== 'id').sort().reduce((o, k) => { o[k] = sortKeys(value[k]); return o; }, {});
+      }
+      return value;
+    };
+    return JSON.stringify(sortKeys(works || []));
+  }
+
+  function worksFingerprint(works) {
+    // FNV-1a 32 bit over the canonical JSON
+    const text = canonicalWorks(works);
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+  }
+
+  function showSyncBar() {
+    if (!sync.newer || !document.body.classList.contains('is-admin') || document.getElementById('syncBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'syncBar';
+    bar.className = 'sync-bar';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = `
+      <span class="sync-bar-text">works.js is newer than your saved edits in this browser.</span>
+      <button type="button" class="btn btn-primary sync-bar-btn" data-sync="use">Use new works.js</button>
+      <button type="button" class="btn btn-outline sync-bar-btn" data-sync="keep">Keep my edits</button>`;
+    bar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sync]');
+      if (!btn) return;
+      try {
+        if (btn.dataset.sync === 'use') {
+          const saved = localStorage.getItem(SAVE_KEY);
+          if (saved) localStorage.setItem(SYNC_BACKUP_KEY, saved);
+          localStorage.removeItem(SAVE_KEY);
+          localStorage.setItem(SYNC_BASE_KEY, sync.fingerprint);
+          window.location.reload();
+        } else {
+          localStorage.setItem(SYNC_BASE_KEY, sync.fingerprint);
+          sync.newer = false;
+          bar.remove();
+        }
+      } catch (err) {}
+    });
+    document.body.prepend(bar);
+  }
+
+  // Helper to load initial works from localStorage or fallback to default data file
   function loadInitialWorks() {
     const defaultWorks = Array.isArray(window.PORTFOLIO_WORKS) ? [...window.PORTFOLIO_WORKS] : [];
     if (!defaultWorks.length) return [];
@@ -23,6 +87,20 @@
     window.PORTFOLIO_ORIGINAL_WORKS = JSON.parse(JSON.stringify(defaultWorks));
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
+      sync.fingerprint = worksFingerprint(defaultWorks);
+      if (!saved) {
+        // No browser copy yet: the next edits start from this works.js
+        localStorage.setItem(SYNC_BASE_KEY, sync.fingerprint);
+      } else {
+        const base = localStorage.getItem(SYNC_BASE_KEY);
+        if (base !== sync.fingerprint) {
+          let same = false;
+          try { same = canonicalWorks(JSON.parse(saved)) === canonicalWorks(defaultWorks); } catch (e) {}
+          // Same data (e.g. an export that was then published as works.js): just adopt the new fingerprint
+          if (same) localStorage.setItem(SYNC_BASE_KEY, sync.fingerprint);
+          else sync.newer = true;
+        }
+      }
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
@@ -310,6 +388,7 @@
     precacheRemainingWorks();
     syncProjectFromHash();
     openOwnerFromUrl();
+    showSyncBar();
   }
 
   // Hidden owner entry that works without a keyboard (phones): open the site with ?owner or #owner.
@@ -393,6 +472,7 @@
     if (inputHash === OWNER_PWD_HASH) {
       document.body.classList.add('is-admin');
       sessionStorage.setItem('portfolio_owner_authenticated', 'true');
+      showSyncBar();
       closeAuthModal();
       window.PORTFOLIO_APP.showToast('Owner unlocked! "Edit Gallery" is now available.');
     } else {
@@ -1131,6 +1211,7 @@
   window.PORTFOLIO_APP = {
     refreshData: function (newWorks) {
       state.works = [...newWorks];
+      try { localStorage.removeItem(SYNC_BACKUP_KEY); } catch (e) {}
       window.PORTFOLIO_WORKS = state.works;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.works));
@@ -1162,6 +1243,20 @@
     fillItemTexts: fillItemTexts,
     getCardImage: getCardImage,
     normalizePath: normalizePath,
+    hasBackup: function () {
+      try { return !!localStorage.getItem(SYNC_BACKUP_KEY); } catch (e) { return false; }
+    },
+    restoreBackup: function () {
+      const backup = localStorage.getItem(SYNC_BACKUP_KEY);
+      if (!backup) return;
+      localStorage.setItem(SAVE_KEY, backup);
+      localStorage.setItem(SYNC_BASE_KEY, sync.fingerprint);
+      localStorage.removeItem(SYNC_BACKUP_KEY);
+      window.location.reload();
+    },
+    discardBackup: function () {
+      localStorage.removeItem(SYNC_BACKUP_KEY);
+    },
     resetToDefaults: function () {
       localStorage.removeItem(STORAGE_KEY);
       window.location.reload();

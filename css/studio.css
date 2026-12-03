@@ -483,3 +483,21 @@ body {
 .editor-step-btn { padding: 0.45rem 0.9rem; font-size: 0.82rem; }
 .editor-step-btn:disabled { opacity: 0.4; cursor: default; }
 .editor-step-pos { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }
+
+/* Owner only: works.js is newer than the browser's saved edits */
+.sync-bar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--bg-surface-elevated);
+  border-bottom: 1px solid var(--accent-line);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+.sync-bar-text { flex: 1 1 18rem; }
+.sync-bar-btn { padding: 0.4rem 0.85rem; font-size: 0.82rem; }

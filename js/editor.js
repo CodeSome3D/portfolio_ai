@@ -116,6 +116,7 @@
   const btnCopyJs = document.getElementById('btnCopyJs');
   const btnAddNewWork = document.getElementById('btnAddNewWork');
   const btnResetDefaults = document.getElementById('btnResetDefaults');
+  const btnRestoreBackup = document.getElementById('btnRestoreBackup');
   const btnDeleteItem = document.getElementById('btnDeleteItem');
 
   const editFieldItemsWrap = document.getElementById('editFieldItemsWrap');
@@ -1550,6 +1551,17 @@ window.PORTFOLIO_WORKS = ${JSON.stringify(window.PORTFOLIO_WORKS, null, 2)};
 
     // Reset to defaults
     if (btnResetDefaults) {
+      // Backup of the browser edits from before "Use new works.js": offered until the next edit
+      if (btnRestoreBackup && window.PORTFOLIO_APP && window.PORTFOLIO_APP.hasBackup) {
+        const refreshBackupButton = () => { btnRestoreBackup.hidden = !window.PORTFOLIO_APP.hasBackup(); };
+        refreshBackupButton();
+        editorDialog.addEventListener('click', refreshBackupButton);
+        btnRestoreBackup.addEventListener('click', () => {
+          if (confirm('Restore the edits this browser had before you chose the new works.js? The current view in this browser will be replaced.')) {
+            window.PORTFOLIO_APP.restoreBackup();
+          }
+        });
+      }
       btnResetDefaults.addEventListener('click', () => {
         if (confirm('Revert all local changes and reset back to the default repository data?')) {
           if (window.PORTFOLIO_APP && window.PORTFOLIO_APP.resetToDefaults) {
