@@ -495,6 +495,10 @@ window.PORTFOLIO_WORKS = [
         "description": "Top-down layout showcasing button placement, matte finish materials, and ergonomic contours."
       },
       {
+        "file": "images/product-clicker-hand-with-phone.jpg",
+        "name": "Clicker Device - Hand with Phone"
+      },
+      {
         "file": "images/product_clicker-app-01-timer.png",
         "name": "Clicker App UI 01",
         "crop": "top"
