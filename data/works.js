@@ -501,21 +501,25 @@ window.PORTFOLIO_WORKS = [
       {
         "file": "images/product_clicker-app-01-timer.png",
         "name": "Clicker App UI 01",
+        "description": "Clicker App UI - Timer",
         "crop": "top"
       },
       {
         "file": "images/product_clicker-app-02-settings.png",
         "name": "Clicker App UI 02",
+        "description": "Clicker App UI - Settings",
         "crop": "top"
       },
       {
         "file": "images/product_clicker-app-03-stats.png",
         "name": "Clicker App UI 03",
+        "description": "Clicker App UI - Stats",
         "crop": "top"
       },
       {
         "file": "images/product_clicker-app-04-history.png",
         "name": "Clicker App UI 04",
+        "description": "Clicker App UI - History",
         "crop": "top"
       }
     ]
