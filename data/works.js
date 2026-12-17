@@ -201,7 +201,7 @@ window.PORTFOLIO_WORKS = [
       },
       {
         "file": "images/sm-ad-markadler/05-ma-opt2-003.jpg",
-        "name": "Tennager room",
+        "name": "Teenager room",
         "crop": "top"
       }
     ],
