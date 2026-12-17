@@ -181,23 +181,28 @@ window.PORTFOLIO_WORKS = [
       },
       {
         "file": "images/sm-ad-markadler/01-bored-boy.png",
-        "name": "Main character"
+        "name": "Main character",
+        "crop": "top"
       },
       {
         "file": "images/sm-ad-markadler/02-boy-doing-homework.jpg",
-        "name": "Main character mockup"
+        "name": "Main character mockup",
+        "crop": "top"
       },
       {
         "file": "images/sm-ad-markadler/03-ma-opt2-001.jpg",
-        "name": "Small kid room"
+        "name": "Small kid room",
+        "crop": "top"
       },
       {
         "file": "images/sm-ad-markadler/04-ma-opt2-002.jpg",
-        "name": "Grown up kid room"
+        "name": "Grown up kid room",
+        "crop": "top"
       },
       {
         "file": "images/sm-ad-markadler/05-ma-opt2-003.jpg",
-        "name": "Tennager room"
+        "name": "Tennager room",
+        "crop": "top"
       }
     ],
     "cover": "images/sm-ad-markadler/01-bored-boy.png",
