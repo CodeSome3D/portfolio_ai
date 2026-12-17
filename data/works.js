@@ -5,7 +5,7 @@
  * Allowed Categories: "3D Miniatures", "Product & Tech", "Characters & Fashion", "Environments & Sci-Fi", "Creatures & Art"
  * YouTube videos: add "youtube": "https://youtu.be/VIDEO_ID" ("file" is then an optional poster image)
  * Projects: "project": "url-slug" + "items": [{ "file": ... } or { "youtube": ... }, ...] (2+ items, first = cover)
- * Last updated: 2026-12-02
+ * Last updated: 2026-12-17
  */
 
 window.PORTFOLIO_WORKS = [
@@ -168,6 +168,50 @@ window.PORTFOLIO_WORKS = [
   },
   {
     "id": "003",
+    "name": "Mark Adler Kids Chair",
+    "project": "mark-adler-kids-chair",
+    "items": [
+      {
+        "youtube": "https://youtu.be/OOyFMIY8VE0",
+        "name": "Option 1- with character"
+      },
+      {
+        "youtube": "https://youtu.be/4a4DW_QWTPg",
+        "name": "Option 2- no character"
+      },
+      {
+        "file": "images/sm-ad-markadler/01-bored-boy.png",
+        "name": "Main character"
+      },
+      {
+        "file": "images/sm-ad-markadler/02-boy-doing-homework.jpg",
+        "name": "Main character mockup"
+      },
+      {
+        "file": "images/sm-ad-markadler/03-ma-opt2-001.jpg",
+        "name": "Small kid room"
+      },
+      {
+        "file": "images/sm-ad-markadler/04-ma-opt2-002.jpg",
+        "name": "Grown up kid room"
+      },
+      {
+        "file": "images/sm-ad-markadler/05-ma-opt2-003.jpg",
+        "name": "Tennager room"
+      }
+    ],
+    "cover": "images/sm-ad-markadler/01-bored-boy.png",
+    "model": [
+      "NanoBanana",
+      "Claude",
+      "MiniMax"
+    ],
+    "category": "Product & Tech",
+    "year": "2026",
+    "description": "Social media ads for a kids chair"
+  },
+  {
+    "id": "004",
     "name": "Product Packshots",
     "model": [
       "NanoBanana"
@@ -380,7 +424,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "004",
+    "id": "005",
     "name": "AI Presentations",
     "project": "ai-presentations",
     "items": [
@@ -401,7 +445,7 @@ window.PORTFOLIO_WORKS = [
     "description": "AI assisted presentations"
   },
   {
-    "id": "005",
+    "id": "006",
     "name": "Felline Feast - Cat Food Commercial",
     "model": [
       "ChatGPT"
@@ -423,7 +467,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "006",
+    "id": "007",
     "name": "3D Print Miniatures",
     "model": [
       "Midjourney"
@@ -470,7 +514,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "007",
+    "id": "008",
     "name": "Clicker Device",
     "model": [
       "ChatGPT"
@@ -525,7 +569,7 @@ window.PORTFOLIO_WORKS = [
     ]
   },
   {
-    "id": "008",
+    "id": "009",
     "name": "Space Beer Fest",
     "file": "images/environment_space-beer-fest_01.png",
     "model": [
@@ -536,7 +580,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Atmospheric sci-fi scene featuring a converted orbital module with ambient neon illumination."
   },
   {
-    "id": "009",
+    "id": "010",
     "name": "Coastal Lighthouse at Twilight",
     "file": "images/environment_coastal-lighthouse_01.jpg",
     "model": [
@@ -547,7 +591,7 @@ window.PORTFOLIO_WORKS = [
     "description": "Dramatic sea cliff landscape with a towering lighthouse, moody volumetric fog, and ocean waves."
   },
   {
-    "id": "010",
+    "id": "011",
     "name": "Lily of the Valley in Ceramic Vase",
     "file": "images/art_lily-of-the-valley_01.png",
     "model": [
